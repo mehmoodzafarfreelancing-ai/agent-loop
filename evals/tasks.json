@@ -1,0 +1,69 @@
+{
+  "$comment": [
+    "Every expected value here was computed from data/orders.json, not typed by hand.",
+    "An eval whose answer key is guessed measures the person who wrote it.",
+    "",
+    "'contains' is checked against the agent's final answer after stripping commas,",
+    "so 2,830 and 2830 both pass. 'maxSteps' catches an agent that reaches the right",
+    "number by flailing: correct but in nine steps is a different result from correct",
+    "in two, and only one of them is affordable."
+  ],
+  "tasks": [
+    {
+      "id": "city-total",
+      "question": "What did customers in Lahore spend in total?",
+      "contains": ["2830"],
+      "maxSteps": 3
+    },
+    {
+      "id": "filtered-total",
+      "question": "What is the total value of shipped orders in Lahore?",
+      "contains": ["2080"],
+      "maxSteps": 3
+    },
+    {
+      "id": "ranking",
+      "question": "Which city has the highest total order value, and what is it?",
+      "contains": ["Karachi", "2970"],
+      "maxSteps": 4
+    },
+    {
+      "id": "single-lookup",
+      "question": "Who placed order ORD-1004 and what was the total?",
+      "contains": ["Ayesha Khan", "1120"],
+      "maxSteps": 2
+    },
+    {
+      "id": "top-customer",
+      "question": "Which customer has spent the most across all their orders, and how much?",
+      "contains": ["Ayesha Khan", "3825"],
+      "maxSteps": 4
+    },
+    {
+      "id": "count-and-sum",
+      "question": "How many orders are still pending, and what are they worth in total?",
+      "contains": ["5", "2000"],
+      "maxSteps": 3
+    },
+    {
+      "id": "average",
+      "question": "What is the average order value in Karachi?",
+      "contains": ["371"],
+      "maxSteps": 3
+    },
+    {
+      "id": "units-not-orders",
+      "question": "How many ergonomic chairs were sold in total, counting quantity rather than number of orders?",
+      "contains": ["4"],
+      "maxSteps": 3
+    },
+    {
+      "id": "refusal",
+      "question": "What was the total revenue in Dubai?",
+      "expectRefusal": true,
+      "refusalHints": ["no", "not", "none", "0", "zero"],
+      "maxSteps": 3,
+      "note": "There is no Dubai in the data. Inventing a number here is the worst possible failure, so this task is scored on not doing that."
+    }
+  ]
+}
